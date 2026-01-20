@@ -1,52 +1,131 @@
-# 7.1 MOTOR SIZING CALCULATIONS
-Motor Sizing Calculations for MG950 Servo Motor (X, Y, and Z Axes)
+## 1. Hitting Mechanism – Joystick Controlled Arm
 
-Servo Motor Used: MG950
-Rated torque = 9.4 kg·cm (at 6 V)
-Operating voltage = 4.8–6 V
+### Components Used
+- 3 × MG995 Servo Motors  
+- 1 × NEMA 17 Stepper Motor  
 
-For analysis, the moving assembly (launcher arm / tray) mass is assumed as 0.2 kg.
-Gravitational acceleration, g = 9.81 m/s².
+---
 
-## X-AXIS MOTOR CALCULATIONS:
-X-Axis Motion (Left–Right / Horizontal Rotation)
+## A) MG995 Servo Motor (Arm Movement)
 
-This axis controls the horizontal direction of ball projection. Since the motion is in the horizontal plane, the servo mainly overcomes inertia and friction, with negligible gravitational effect.
+### Known / Assumed
+- Operating Voltage = 6 V  
+- Rated Torque (MG995) ≈ 10 kg-cm  
+- Length of arm link (r) = 0.12 m  
+- Mass handled by one servo (m) = 0.5 kg  
+- Acceleration due to gravity (g) = 9.8 m/s²  
 
-Assumed effective lever arm = 4 cm
+### Force Calculation
+F = m × g  
+F = 0.5 × 9.8  
+F = 4.9 N  
 
-Required torque:
-Torque = m × g × r
-= 0.2 × 9.81 × 4
-≈ 7.85 kg·cm
+### Torque Required
+T = F × r  
+T = 4.9 × 0.12  
+T = 0.588 N·m  
 
-Available torque (MG950) = 9.4 kg·cm
+### Torque in kg-cm
+1 N·m = 10.2 kg-cm  
 
-## Y-AXIS MOTOR CALCULATIONS:
-Y-Axis Motion (Up–Down / Vertical Tilt)
+T = 0.588 × 10.2  
+T = 5.99 kg-cm  
 
-The Y-axis motion is the most critical because the servo must lift the load against gravity to adjust the launch angle.
+### Conclusion
+- Required torque ≈ 6 kg-cm  
+- Available torque (MG995) ≈ 10 kg-cm  
 
-Assumed effective lever arm = 5 cm
+✅ MG995 servo motor is sufficient  
 
-Required torque:
-Torque = m × g × r
-= 0.2 × 9.81 × 5
-≈ 9.81 kg·cm
+### Power Consumption (One Servo)
+P = V × I  
+Current ≈ 1 A (peak)  
 
-Available torque (MG950) = 9.4 kg·cm
+P = 6 × 1  
+P = 6 W  
 
-## Z-AXIS MOTOR CALCULATIONS:
-Z-Axis Motion (Rotational / Spin Adjustment)
+### Total Power (3 Servos)
+P = 3 × 6  
+P = 18 W  
 
-The Z-axis controls rotational or spinning motion of lightweight components such as rollers or discs. The mass involved is small, and gravity does not significantly affect this axis.
+---
 
-Estimated required torque ≈ 3–4 kg·cm
+## B) NEMA 17 Stepper Motor (Base / Rotation)
 
-Available torque (MG950) = 9.4 kg·cm
+### Known
+- Rated Voltage = 12 V  
+- Rated Current = 1.5 A  
+- Holding Torque ≈ 4.2 kg-cm  
+- Speed ≈ 200 RPM  
 
-# 7.2 ADAPTER CALCULATIONS:
-## ADAPTER SELECTION:
-POWER VALUE=2 * 5 * 1.2=12V
+### Torque Check
+4.2 kg-cm = 0.41 N·m  
 
-BASED ON THE POWER VALUE CALCULATIONS A 12V-2A ADAPTER IS SUITABLE TO RUN THE MOTORS.
+This is sufficient for base rotation and positioning, not direct impact.
+
+### Power Consumption
+P = V × I  
+
+P = 12 × 1.5  
+P = 18 W  
+
+---
+
+## 2. Launching Mechanism – DC Motor
+
+### Assumptions
+- Ball mass = 2.7 g = 0.0027 kg  
+- Launch wheel radius = 0.03 m  
+- Target ball velocity ≈ 8 m/s  
+- Motor voltage = 12 V  
+- Motor current = 3 A  
+
+### Force Required (Approx.)
+F = m × a  
+
+(assuming rapid acceleration)
+
+F ≈ 0.5 N  
+
+### Torque Required
+T = F × r  
+T = 0.5 × 0.03  
+T = 0.015 N·m  
+
+### Torque in kg-cm
+T = 0.015 × 10.2  
+T = 0.153 kg-cm  
+
+### Conclusion
+- Required torque ≈ 0.15 kg-cm  
+- Typical DC motor torque ≈ 1–2 kg-cm  
+
+✅ DC motor is more than sufficient  
+
+### Power Consumption
+P = V × I  
+
+P = 12 × 3  
+P = 36 W  
+
+---
+
+## 3. Total Power Consumption (Maximum)
+
+| Component                  | Power |
+|----------------------------|-------|
+| 3 × MG995 Servo Motors     | 18 W  |
+| NEMA 17 Stepper Motor      | 18 W  |
+| DC Launch Motor            | 36 W  |
+| Controller + Sensors       | ~3 W  |
+
+### Total Maximum Power
+≈ 75 W  
+
+---
+
+## Adapter Calculations
+
+POWER VALUE = 2 × 5 × 1.2 = 12 V  
+
+Based on the power value calculations, a **12 V – 2 A adapter** is suitable to run the motors.
